@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Proyecto Junior Díaz JD</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login-container" class="card">
+    <h1>Iniciar sesión</h1>
+    <form id="login-form" autocomplete="off">
+      <input id="username" type="text" placeholder="Usuario" required />
+      <input id="password" type="password" placeholder="Contraseña" required />
+      <button class="btn btn-primary" type="submit">Entrar</button>
+      <p id="login-error" class="alert alert-danger hidden">Credenciales incorrectas</p>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <main id="app-container" class="hidden">
+    <header class="topbar">
+      <h1>Proyecto Junior Díaz <span class="jd-accent">JD</span></h1>
+      <div>
+        <span id="current-user"></span>
+        <button id="logout-btn" class="btn btn-danger">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="main-tabs">
+      <button data-tab="form" class="tab-button active">Registrar Miembros</button>
+      <button data-tab="clan" class="tab-button">Ver Mi Clan</button>
+      <button data-tab="admin" class="tab-button hidden">Admin</button>
+    </nav>
+
+    <section id="panels">
+      <!-- 1. Alta de personas -->
+      <article id="form-panel" class="panel active">
+        <h2>Alta de personas al clan</h2>
+        <form id="supporter-form" class="stack">
+          <input id="nombre" placeholder="Nombre" required />
+          <input id="apellido" placeholder="Apellido" required />
+          <input id="cedula" type="text" maxlength="11" placeholder="Cédula" required />
+          <input id="telefono" type="tel" maxlength="10" placeholder="Teléfono" />
+          <input id="centro_votacion" placeholder="Centro de votación" required />
+          <input id="numero_mesa" placeholder="Nº de mesa" required />
+          <button class="btn btn-primary" type="submit">Guardar</button>
+          <p id="dup-error" class="alert alert-danger hidden">Ya existe esta cédula</p>
+          <p id="ok-msg" class="alert alert-success hidden">Persona agregada ✔</p>
+        </form>
+      </article>
+
+      <!-- 2. Listado propio -->
+      <article id="clan-panel" class="panel">
+        <h2>Mi clan</h2>
+        <div class="table-wrapper">
+          <table id="clan-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Teléfono</th>
+                <th>Centro</th>
+                <th>Mesa</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="empty-clan" class="empty">Aún no has registrado personas</p>
+        </div>
+      </article>
+
+      <!-- 3. Admin -->
+      <article id="admin-panel" class="panel">
+        <h2>Panel de administrador</h2>
+
+        <h3>Crear usuario</h3>
+        <form id="new-user-form" class="stack">
+          <input id="new-login" placeholder="Usuario" required />
+          <input id="new-pass" type="password" placeholder="Contraseña" required />
+          <select id="new-role">
+            <option value="user">Usuario normal</option>
+            <option value="admin">Administrador</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Crear</button>
+          <p id="user-ok" class="alert alert-success hidden">Usuario creado ✔</p>
+        </form>
+
+        <hr />
+
+        <h3>Todo el clan</h3>
+        <div class="table-wrapper">
+          <table id="global-table">
+            <thead>
+              <tr>
+                <th>Agregado por</th>
+                <th>Nombre</th>
+                <th>Cédula</th>
+                <th>Centro</th>
+                <th>Mesa</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="empty-global" class="empty">Sin datos</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
